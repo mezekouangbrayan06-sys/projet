@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Technologie spatiale — Exploration Spatiale">
+  <title>Technologie — Exploration Spatiale</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    .tech-hero{display:flex;gap:1.5rem;align-items:center;margin:2rem 0}
+    .tech-hero .hero-img{flex:1;max-width:420px}
+    .tech-hero .hero-content{flex:2}
+    .tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.5rem 0}
+    .tech-card{background:var(--card-bg,#fff);padding:1rem;border-radius:8px;box-shadow:var(--shadow,0 4px 12px rgba(0,0,0,0.06));transform:translateY(12px);opacity:0;transition:all .5s ease}
+    .tech-card.show{transform:none;opacity:1}
+    .tech-card img{width:100%;height:180px;object-fit:cover;border-radius:6px;display:block}
+    .card-figure{position:relative;margin:0}
+    .card-caption{position:absolute;left:0;right:0;bottom:0;padding:.6rem .75rem;background:linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.55) 70%);border-radius:0 0 6px 6px}
+    .card-caption h3{color:#ffffff;margin:0;font-size:1.05rem;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,0.6)}
+    .comparison{width:100%;border-collapse:collapse;margin-top:1rem}
+    .comparison th,.comparison td{border:1px solid #e6e6e6;padding:.5rem;text-align:left}
+    .site-link{display:flex;gap:.5rem;align-items:center;margin-top:.5rem}
+    .site-link a{color:var(--accent);background:transparent;padding:.35rem .5rem;border-radius:4px;border:1px solid rgba(255,255,255,0.06);text-decoration:none}
+    .site-link button{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.08);padding:.35rem .6rem;border-radius:4px;cursor:pointer}
+    @media (max-width:640px){.tech-hero{flex-direction:column}.tech-hero .hero-img{max-width:100%}}
+  </style>
+</head>
+<body data-page="technologie.html">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo"><a href="index.html" class="logo-link"><span class="logo-icon">🚀</span><span class="logo-text">Exploration Spatiale</span></a></div>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="systeme-solaire.html">Système Solaire</a></li>
+          <li><a href="missions.html">Missions</a></li>
+          <li><a href="technologie.html">Technologie</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <article>
+      <header class="page-header">
+        <h1>Technologie Spatiale</h1>
+        <p>Des fusées aux télescopes : comment la technologie permet l'exploration de l'univers.</p>
+      </header>
+
+      <section class="tech-hero" aria-labelledby="tech-intro">
+        <img class="hero-img" src="images/technologie.svg" alt="Illustration technologie spatiale">
+        <div class="hero-content">
+          <h2 id="tech-intro">Principales catégories</h2>
+          <p>Cette page présente un aperçu des technologies qui rendent possible l'exploration spatiale : véhicules de lancement, sondes et rovers, et systèmes d'observation.</p>
+          <ul>
+            <li><strong>Propulsion :</strong> moteurs chimiques, moteurs ioniques et systèmes de rentrée.</li>
+            <li><strong>Robots :</strong> rovers et bras manipulateurs pour explorer les surfaces planétaires.</li>
+            <li><strong>Observation :</strong> télescopes et instruments pour analyser la lumière et les particules.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="tech-grid-title">
+        <h2 id="tech-grid-title">Exemples de technologies</h2>
+        <div class="tech-grid">
+          <article class="tech-card" data-delay="0">
+            <figure class="card-figure">
+              <img src="images/falcon9-wikimedia.jpg" alt="Fusée — propulsion chimique" loading="lazy">
+              <figcaption class="card-caption"><h3>Fusées de lancement</h3></figcaption>
+            </figure>
+            <p>Les lanceurs placent les charges utiles en orbite : Falcon 9, Ariane, SLS... ils combinent puissance et précision.</p>
+          </article>
+
+          <article class="tech-card" data-delay="100">
+            <figure class="card-figure">
+              <img src="images/rover-wikimedia.jpg" alt="Rover spatial" loading="lazy">
+              <figcaption class="card-caption"><h3>Rovers et sondes</h3></figcaption>
+            </figure>
+            <p>Robots autonomes comme Curiosity ou Perseverance analysent le sol, cherchent des signes de vie et testent des technologies sur place.</p>
+          </article>
+
+          <article class="tech-card" data-delay="200">
+            <figure class="card-figure">
+              <img src="images/ion-pia04247.jpg" alt="Moteur ionique — émission bleue" loading="lazy">
+              <figcaption class="card-caption"><h3>Propulsion ionique</h3></figcaption>
+            </figure>
+            <p>Moteurs ioniques (ex. Deep Space 1) produisent un faible mais continu thrust, souvent visibles par une lueur bleutée en test sous vide.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="compare-title">
+        <h2 id="compare-title">Comparaison rapide</h2>
+        <table class="comparison" summary="Comparaison entre fusées, rovers et télescopes">
+          <thead><tr><th>Type</th><th>Objectif</th><th>Exemple</th><th>Durée</th></tr></thead>
+          <tbody>
+            <tr><td>Fusée</td><td>Accès à l'espace</td><td>Falcon 9</td><td>Heures</td></tr>
+            <tr><td>Rover</td><td>Exploration de surface</td><td>Perseverance</td><td>Années</td></tr>
+            <tr><td>Télescope</td><td>Observation astronomique</td><td>Hubble / JWST</td><td>Décennies</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-about"><h3>Exploration Spatiale</h3><p>Site éducatif pour découvrir l'univers et l'exploration spatiale.</p></div>
+      <div class="footer-meta"><p>© <span id="year">2025</span> Exploration Spatiale</p></div>
+      <div class="site-link" aria-live="polite">
+        <a id="share-link" href="#" target="_blank" rel="noopener">Voir le site</a>
+        <button id="copy-link" type="button">Copier le lien</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+  <script>
+    // Animations simples pour faire apparaître les cartes
+    document.addEventListener('DOMContentLoaded',function(){
+      const cards = document.querySelectorAll('.tech-card');
+      cards.forEach((c,i)=>{setTimeout(()=>c.classList.add('show'), Number(c.dataset.delay)||(i*120));});
+    });
+  </script>
+  <script>
+    // Configure le lien de partage et le bouton de copie
+    document.addEventListener('DOMContentLoaded', function(){
+      const link = document.getElementById('share-link');
+      const btn = document.getElementById('copy-link');
+      if(!link || !btn) return;
+      // Préfère window.location.origin si disponible sinon relatif
+      try{
+        const origin = window.location.origin && window.location.origin !== 'null' ? window.location.origin : window.location.href.replace(/([^\/]*$)/,'');
+        link.href = origin;
+        link.textContent = 'Voir le site (' + origin.replace(/^https?:\/\//,'') + ')';
+        btn.addEventListener('click', async ()=>{
+          try{
+            await navigator.clipboard.writeText(origin);
+            btn.textContent = 'Copié !';
+            setTimeout(()=>btn.textContent='Copier le lien',1200);
+          }catch(e){
+            // fallback: sélectionner et demander copie
+            const temp = document.createElement('input'); temp.style.position='fixed'; temp.style.left='-9999px'; temp.value = origin; document.body.appendChild(temp); temp.select(); try{ document.execCommand('copy'); btn.textContent='Copié !'; setTimeout(()=>btn.textContent='Copier le lien',1200);}catch(_){ alert('Impossible de copier automatiquement. Voici le lien:\n'+origin);} temp.remove();
+          }
+        });
+      }catch(e){}
+    });
+  </script>
+</body>
+</html>

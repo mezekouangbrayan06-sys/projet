@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#07172a"/>
+  <g transform="translate(60,120)">
+    <rect x="200" y="80" width="220" height="60" rx="12" fill="#e6eef6"/>
+    <polygon points="480,60 560,120 480,180" fill="#ff6f61"/>
+    <text x="20" y="360" fill="#9aa4b2" font-family="Arial, Helvetica, sans-serif" font-size="36">Missions — image de substitution</text>
+  </g>
+</svg>

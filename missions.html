@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Missions spatiales — Exploration Spatiale">
+    <title>Exploration Spatiale - Missions Spatiales</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <style>
+        /* Styles fournis par l'utilisateur, nettoyés */
+        * { box-sizing: border-box; }
+        html,body{margin:0;padding:0;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;background-color:#0a0e17;color:#e0e0e0}
+        body{line-height:1.6;background-image:radial-gradient(#1a2b3c 1px, transparent 1px);background-size:20px 20px}
+        .container{width:90%;max-width:1200px;margin:0 auto;padding:0 15px}
+        header{background-color:rgba(10,14,23,.95);border-bottom:2px solid #1a5fa0;padding:20px 0;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+        .logo{display:flex;align-items:center}
+        .logo-icon{font-size:2.5rem;margin-right:15px;color:#4dabf7}
+        .logo h1{color:#4dabf7;font-size:2rem;margin:0}
+        .logo p{color:#a0d2ff;font-size:.9rem;margin:4px 0 0}
+        nav ul{display:flex;list-style:none;gap:10px;padding:0;margin:0}
+        nav a{color:#e0e0e0;text-decoration:none;padding:10px 20px;border-radius:5px;transition:all .3s ease;background-color:rgba(26,95,160,.2);border:1px solid rgba(26,95,160,.3)}
+        nav a:hover, nav a.active{background-color:#1a5fa0;color:#fff}
+        .hero{padding:60px 0;text-align:center;background:linear-gradient(to bottom, rgba(10,14,23,.9), rgba(10,14,23,.7)), url('https://images.unsplash.com/photo-1517976487492-5750f3195933?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');background-size:cover;background-position:center;margin-bottom:40px;border-radius:0 0 20px 20px}
+        .hero h2{font-size:3rem;margin-bottom:20px;color:#4dabf7;text-shadow:0 0 15px rgba(77,171,247,.7)}
+        .hero p{font-size:1.2rem;max-width:800px;margin:0 auto 30px;color:#c0d9ff}
+        .content-section{padding:40px 0}
+        .section-title{text-align:center;margin-bottom:40px;color:#4dabf7;font-size:2.2rem;position:relative}
+        .section-title::after{content:'';display:block;width:100px;height:3px;background-color:#1a5fa0;margin:10px auto;border-radius:2px}
+
+        /* Timeline */
+        .missions-timeline{position:relative;max-width:1000px;margin:0 auto 50px}
+        .missions-timeline::before{content:'';position:absolute;left:50%;transform:translateX(-50%);width:3px;height:100%;background-color:#1a5fa0}
+        .mission-item{display:flex;margin-bottom:40px;position:relative}
+        .mission-item:nth-child(odd){flex-direction:row-reverse}
+        .mission-content{flex:1;padding:20px;background-color:rgba(20,30,48,.8);border-radius:10px;border:1px solid rgba(26,95,160,.3)}
+        .mission-year{position:absolute;top:0;width:100px;height:40px;background-color:#1a5fa0;color:white;display:flex;align-items:center;justify-content:center;border-radius:5px;font-weight:bold;left:50%;transform:translateX(-50%);z-index:1}
+        .mission-item:nth-child(odd) .mission-content{margin-right:60px}
+        .mission-item:nth-child(even) .mission-content{margin-left:60px}
+        .mission-content h3{color:#4dabf7;margin-bottom:10px}
+
+        .missions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:25px;margin-top:40px}
+        .mission-card{background-color:rgba(20,30,48,.8);border-radius:15px;overflow:hidden;transition:all .3s ease;border:1px solid rgba(26,95,160,.3)}
+        .mission-card img{width:100%;height:200px;object-fit:cover}
+        .mission-card-content{padding:20px}
+        .mission-card h3{color:#4dabf7;margin-bottom:10px}
+
+        .mission-stats{display:flex;justify-content:space-around;margin-top:30px;flex-wrap:wrap;gap:20px}
+        .stat-box{text-align:center;padding:20px;background-color:rgba(26,95,160,.2);border-radius:10px;flex:1;min-width:150px}
+        .stat-number{font-size:2.5rem;color:#4dabf7;font-weight:bold;margin-bottom:10px}
+
+        footer{background-color:rgba(10,14,23,.95);padding:40px 0 20px;margin-top:60px;border-top:2px solid #1a5fa0}
+        .footer-content{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;margin-bottom:30px}
+        .footer-section{flex:1;min-width:250px}
+        .footer-section h3{color:#4dabf7;margin-bottom:20px;font-size:1.4rem}
+        .footer-links{list-style:none;padding:0;margin:0}
+        .footer-links li{margin-bottom:10px}
+        .footer-links a{color:#a0d2ff;text-decoration:none}
+        .copyright{text-align:center;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);color:#88a5cc;font-size:.9rem}
+
+        @media (max-width:768px){
+            .hero h2{font-size:2.2rem}
+            nav ul{justify-content:center}
+            .missions-timeline::before{left:30px}
+            .mission-item{flex-direction:row!important;margin-left:60px}
+            .mission-year{left:0;transform:translateX(-50%)}
+            .mission-item:nth-child(odd) .mission-content,.mission-item:nth-child(even) .mission-content{margin:0}
+            .missions-grid{grid-template-columns:1fr}
+            .footer-content{flex-direction:column}
+        }
+        @media (max-width:480px){
+            .logo h1{font-size:1.6rem}
+            .hero h2{font-size:1.8rem}
+            .section-title{font-size:1.8rem}
+        }
+    </style>
+</head>
+<body data-page="missions.html">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">🚀</div>
+        <div>
+          <h1>Exploration Spatiale</h1>
+          <p>Projet réalisé par Simo Youbi, NGUEWA SEMBA, NOGHA, NGUIMGO</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="systeme-solaire.html">Système Solaire</a></li>
+          <li><a href="missions.html" class="active">Missions Spatiales</a></li>
+          <li><a href="technologie.html">Technologie</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Missions Spatiales</h2>
+      <p>Des premiers pas sur la Lune aux explorations de Mars, découvrez les missions qui ont marqué l'histoire de l'exploration spatiale.</p>
+    </div>
+  </section>
+
+  <main id="main" class="container">
+    <section class="content-section">
+      <h2 class="section-title">L'Histoire de l'Exploration Spatiale</h2>
+
+      <div class="missions-timeline">
+        <div class="mission-item">
+          <div class="mission-year">1969</div>
+          <div class="mission-content">
+            <h3>Apollo 11</h3>
+            <p>Premier alunissage réussi avec Neil Armstrong et Buzz Aldrin. "Un petit pas pour l'homme, un bond de géant pour l'humanité."</p>
+          </div>
+        </div>
+
+        <div class="mission-item">
+          <div class="mission-year">1977</div>
+          <div class="mission-content">
+            <h3>Voyager 1 &amp; 2</h3>
+            <p>Lancement des sondes Voyager pour explorer les planètes externes. Voyager 1 est l'objet fabriqué par l'homme le plus éloigné de la Terre.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <h2 class="section-title">Missions remarquables</h2>
+      <div class="missions-grid">
+        <article class="mission-card">
+          <img src="images/planetes.jpg" alt="Mission vers les planètes">
+          <div class="mission-card-content">
+            <h3>Mission Exemple</h3>
+            <p>Description succincte de la mission.</p>
+          </div>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Exploration Spatiale</h3>
+        <p>Un site éducatif pour découvrir l'univers et l'exploration spatiale.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Liens</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© <span id="year">2025</span> Exploration Spatiale</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

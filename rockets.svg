@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#1a5fa0"/>
+      <stop offset="1" stop-color="#4dabf7"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#071028"/>
+  <g transform="translate(200,100)">
+    <ellipse cx="400" cy="580" rx="420" ry="40" fill="rgba(77,171,247,0.08)"/>
+    <path d="M460 40 C480 40 540 80 540 140 L540 420 C540 460 500 500 460 500 L340 500 C300 500 260 460 260 420 L260 140 C260 80 320 40 340 40 Z" fill="url(#g)" stroke="#0b2540" stroke-width="6"/>
+    <circle cx="400" cy="140" r="28" fill="#fff" opacity="0.9"/>
+    <rect x="320" y="420" width="160" height="60" rx="30" fill="#ffae00" opacity="0.85"/>
+  </g>
+  <text x="60" y="60" font-family="Segoe UI, Tahoma, Geneva, Verdana, sans-serif" font-size="36" fill="#cfe9ff">Fusées — Illustration</text>
+</svg>

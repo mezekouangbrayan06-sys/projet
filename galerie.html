@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Galerie d'images spatiales — Exploration Spatiale">
+  <title>Galerie — Exploration Spatiale</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="galerie.html">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo"><a href="index.html" class="logo-link"><span class="logo-icon">🚀</span><span class="logo-text">Exploration Spatiale</span></a></div>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="systeme-solaire.html">Système Solaire</a></li>
+          <li><a href="missions.html">Missions</a></li>
+          <li><a href="technologie.html">Technologie</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <h1>Galerie</h1>
+    <p>Découvrez une sélection d'images spatiales. Cliquez pour ouvrir en taille réelle.</p>
+
+    <div class="gallery-controls" aria-hidden="false">
+      <button class="filter-btn active" data-filter="all">Toutes</button>
+      <button class="filter-btn" data-filter="galaxies">Galaxies</button>
+      <button class="filter-btn" data-filter="planetes">Planètes</button>
+      <button class="filter-btn" data-filter="nebuleuses">Nébuleuses</button>
+    </div>
+
+    <section class="gallery-grid" aria-label="Galerie d'images spatiales">
+      <figure class="gallery-item" data-category="galaxies">
+        <a href="images/galaxie-sombrero.jpg" target="_blank" rel="noopener">
+          <img src="images/galaxie-sombrero.jpg" alt="Galaxie du Sombrero" loading="lazy">
+        </a>
+        <figcaption>
+          <strong>Galaxie du Sombrero</strong>
+          <span class="meta">galaxies</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-item" data-category="planetes">
+        <a href="images/saturne.jpg" target="_blank" rel="noopener">
+          <img src="images/saturne.jpg" alt="Saturne et ses anneaux" loading="lazy">
+        </a>
+        <figcaption>
+          <strong>Saturne et ses anneaux</strong>
+          <span class="meta">planetes</span>
+          <p class="desc">Saturne, la planète aux magnifiques anneaux.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-item" data-category="nebuleuses">
+        <a href="images/nebuleuse-aigle.jpg" target="_blank" rel="noopener">
+          <img src="images/nebuleuse-aigle.jpg" alt="Nébuleuse de l'Aigle" loading="lazy">
+        </a>
+        <figcaption>
+          <strong>Nébuleuse de l'Aigle</strong>
+          <span class="meta">nebuleuses</span>
+          <p class="desc">La nébuleuse de l'Aigle, riche en régions de formation d'étoiles.</p>
+        </figcaption>
+      </figure>
+
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-about"><h3>Exploration Spatiale</h3><p>Site éducatif pour découvrir l'univers et l'exploration spatiale.</p></div>
+      <div class="footer-meta"><p>© <span id="year">2025</span> Exploration Spatiale</p></div>
+    </div>
+  </footer>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

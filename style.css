@@ -1,0 +1,57 @@
+/* Styles de base pour Exploration Spatiale */
+:root{
+  --bg:#0b1221;
+  --card:#0f1724;
+  --accent:#ff6f61;
+  --muted:#9aa4b2;
+  --text:#e6eef6;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:var(--text);background:linear-gradient(180deg,#071025 0%, #07172a 60%);}
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+.skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:static;width:auto;height:auto;margin:0.5rem;padding:0.5rem;background:#fff;color:#000;border-radius:4px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+.logo-link{display:flex;align-items:center;gap:.6rem;color:var(--text);text-decoration:none}
+.logo-icon{font-size:1.6rem}
+.nav-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.06);color:var(--text);padding:.4rem .6rem;border-radius:6px}
+.primary-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+.primary-nav a{color:var(--text);text-decoration:none;padding:.4rem .6rem;border-radius:6px}
+.primary-nav a:focus, .primary-nav a:hover{outline:none;box-shadow:0 0 0 3px rgba(255,111,97,.12)}
+.primary-nav a[aria-current="page"], .primary-nav a.active{background:rgba(255,255,255,.04)}
+.hero{padding:3rem 0;text-align:center}
+.hero h1{font-size:2.1rem;margin:.2rem 0}
+.lead{color:var(--muted);max-width:70ch;margin:0.5rem auto}
+.cta-button{display:inline-block;background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:8px;text-decoration:none}
+.content-section{padding:2rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.card{background:var(--card);border-radius:10px;overflow:hidden}
+.card img{width:100%;height:160px;object-fit:cover;display:block}
+.card-content{padding:1rem}
+.card-button{display:inline-block;margin-top:.5rem;padding:.4rem .6rem;border-radius:6px;background:rgba(255,255,255,.03);color:var(--text);text-decoration:none}
+.team{padding:2rem 0}
+.team-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;list-style:none;padding:0;margin:0}
+.team-members li{background:transparent;padding:.6rem;border-radius:8px}
+.site-footer{border-top:1px solid rgba(255,255,255,.04);padding:1.5rem 0;margin-top:2rem}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.footer-about p{color:var(--muted);margin:0}
+/* Gallery styles */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+.gallery-item{background:var(--card);border-radius:10px;overflow:hidden}
+.gallery-item img{width:100%;height:180px;object-fit:cover;display:block}
+.gallery-item figcaption{padding:.6rem .8rem;color:var(--text)}
+.gallery-item .meta{display:block;color:var(--muted);font-size:.85rem;margin-top:.3rem}
+.gallery-item .desc{color:var(--muted);font-size:.9rem;margin:0.4rem 0 0}
+
+/* Gallery controls */
+.gallery-controls{display:flex;gap:.5rem;margin:1rem 0}
+.filter-btn{background:transparent;border:1px solid rgba(255,255,255,.06);color:var(--text);padding:.4rem .6rem;border-radius:6px;cursor:pointer}
+.filter-btn.active{background:var(--accent);color:#fff}
+@media (max-width:800px){
+  .primary-nav{display:none}
+  .nav-toggle{display:inline-block}
+  .header-inner{align-items:center}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+/* Make focus outlines visible for keyboard users */
+:focus{outline:3px solid rgba(255,111,97,.14);outline-offset:2px}

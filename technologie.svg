@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#07172a"/>
+  <g transform="translate(80,140)">
+    <rect x="80" y="60" width="380" height="220" rx="16" fill="#1f2937"/>
+    <rect x="520" y="120" width="260" height="160" rx="12" fill="#2a3a4a"/>
+    <text x="20" y="360" fill="#9aa4b2" font-family="Arial, Helvetica, sans-serif" font-size="36">Technologie — image de substitution</text>
+  </g>
+</svg>

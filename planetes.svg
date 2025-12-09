@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#07172a"/>
+  <g transform="translate(100,120)">
+    <circle cx="120" cy="120" r="90" fill="#ffcc66"/>
+    <circle cx="340" cy="80" r="50" fill="#a0d2ff"/>
+    <circle cx="520" cy="220" r="70" fill="#c28cff"/>
+    <text x="20" y="360" fill="#9aa4b2" font-family="Arial, Helvetica, sans-serif" font-size="36">Planètes — image de substitution</text>
+  </g>
+</svg>

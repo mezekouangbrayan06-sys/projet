@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exploration Spatiale - Système Solaire</title>
+  <style>
+    /* Styles généraux */
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
+    body {background-color:#0a0e17;color:#e0e0e0;line-height:1.6;background-image:radial-gradient(#1a2b3c 1px,transparent 1px);background-size:20px 20px;}
+    .container {width:90%;max-width:1200px;margin:0 auto;padding:0 15px;}
+    header {background-color:rgba(10,14,23,0.95);border-bottom:2px solid #1a5fa0;padding:20px 0;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+    .logo {display:flex;align-items:center;margin-bottom:15px;}
+    .logo-icon {font-size:2.5rem;margin-right:15px;color:#4dabf7;}
+    .logo h1 {color:#4dabf7;font-size:2rem;text-shadow:0 0 10px rgba(77,171,247,0.5);}
+    .logo p {color:#a0d2ff;font-size:0.9rem;margin-top:5px;}
+    nav ul {display:flex;list-style:none;flex-wrap:wrap;gap:10px;}
+    nav a {color:#e0e0e0;text-decoration:none;padding:10px 20px;border-radius:5px;transition:all 0.3s ease;background-color:rgba(26,95,160,0.2);border:1px solid rgba(26,95,160,0.3);}
+    nav a:hover,nav a.active {background-color:#1a5fa0;color:white;}
+    .hero {padding:60px 0;text-align:center;background:linear-gradient(to bottom,rgba(10,14,23,0.9),rgba(10,14,23,0.7)),url('https://images.unsplash.com/photo-1527866959252-deab85ef7d1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');background-size:cover;background-position:center;margin-bottom:40px;border-radius:0 0 20px 20px;}
+    .hero h2 {font-size:3rem;margin-bottom:20px;color:#4dabf7;text-shadow:0 0 15px rgba(77,171,247,0.7);}
+    .hero p {font-size:1.2rem;max-width:800px;margin:0 auto 30px;color:#c0d9ff;}
+    .content-section {padding:40px 0;}
+    .section-title {text-align:center;margin-bottom:40px;color:#4dabf7;font-size:2.2rem;position:relative;}
+    .section-title::after {content:'';display:block;width:100px;height:3px;background-color:#1a5fa0;margin:10px auto;border-radius:2px;}
+    .planet-info {display:flex;flex-wrap:wrap;gap:30px;margin-bottom:40px;}
+    .planet-image {flex:1;min-width:300px;}
+    .planet-image img {width:100%;border-radius:15px;border:2px solid #1a5fa0;}
+    .planet-details {flex:2;min-width:300px;background-color:rgba(20,30,48,0.6);padding:25px;border-radius:15px;}
+    .planet-facts {display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:30px;}
+    .fact {background-color:rgba(26,95,160,0.2);padding:20px;border-radius:10px;border-left:4px solid #4dabf7;transition:transform 0.3s ease;}
+    .fact:hover {transform:translateY(-5px);}
+    .fact h4 {color:#4dabf7;margin-bottom:10px;font-size:1.3rem;}
+    .planets-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:25px;margin-top:40px;}
+    .planet-card {background-color:rgba(20,30,48,0.8);border-radius:15px;overflow:hidden;transition:all 0.3s ease;border:1px solid rgba(26,95,160,0.3);}
+    .planet-card:hover {transform:translateY(-10px);box-shadow:0 10px 25px rgba(0,50,100,0.3);}
+    .planet-card img {width:100%;height:180px;object-fit:cover;}
+    .planet-card-content {padding:20px;}
+    .planet-card h3 {color:#4dabf7;margin-bottom:10px;}
+    footer {background-color:rgba(10,14,23,0.95);padding:40px 0 20px;margin-top:60px;border-top:2px solid #1a5fa0;}
+    .footer-content {display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;margin-bottom:30px;}
+    .footer-section {flex:1;min-width:250px;}
+    .footer-section h3 {color:#4dabf7;margin-bottom:20px;font-size:1.4rem;}
+    .footer-links {list-style:none;}
+    .footer-links li {margin-bottom:10px;}
+    .footer-links a {color:#a0d2ff;text-decoration:none;transition:color 0.3s ease;}
+    .footer-links a:hover {color:#4dabf7;}
+    .copyright {text-align:center;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);color:#88a5cc;font-size:0.9rem;}
+    @media (max-width:768px) {.hero h2{font-size:2.2rem;}nav ul{justify-content:center;}.planets-grid{grid-template-columns:1fr;}.footer-content{flex-direction:column;}}
+    @media (max-width:480px) {.logo h1{font-size:1.6rem;}.hero h2{font-size:1.8rem;}.section-title{font-size:1.8rem;}}
+  </style>
+</head>
+<body>
+  <!-- En-tête avec navigation -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">🪐</div>
+        <div>
+          <h1>Exploration Spatiale</h1>
+          <p>Projet réalisé par Simo Youbi, NGUEWA SEMBA, NOGHA, NGUIMGO</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="systeme-solaire.html" class="active">Système Solaire</a></li>
+          <li><a href="missions.html">Missions Spatiales</a></li>
+          <li><a href="technologie.html">Technologie</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Section héro -->
+  <section class="hero">
+    <div class="container">
+      <h2>Notre Système Solaire</h2>
+      <p>Découvrez les planètes, lunes, astéroïdes et autres corps célestes qui gravitent autour de notre étoile, le Soleil.</p>
+    </div>
+  </section>
+    
+  <main class="container">
+    <section class="content-section">
+      <h2 class="section-title">Les Planètes du Système Solaire</h2>
+            
+      <div class="planet-info">
+        <div class="planet-image">
+          <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Système solaire">
+        </div>
+        <div class="planet-details">
+          <h3>Notre Voisinage Céleste</h3>
+          <p>Le système solaire est composé du Soleil et de tous les objets célestes qui sont liés à lui par gravitation : les huit planètes, leurs 205 satellites naturels connus, les cinq planètes naines et des milliards de petits corps.</p>
+          <p>Les quatre planètes internes (Mercure, Vénus, Terre et Mars) sont des planètes telluriques, principalement composées de roches et de métaux. Les quatre planètes externes (Jupiter, Saturne, Uranus et Neptune) sont des géantes gazeuses, composées essentiellement d'hydrogène et d'hélium.</p>
+        </div>
+      </div>
+            
+      <h3 style="color: #4dabf7; margin: 40px 0 20px;">Faits Intéressants</h3>
+      <div class="planet-facts">
+        <div class="fact">
+          <h4>Mercure</h4>
+          <p>La plus petite planète et la plus proche du Soleil. Pas de satellites naturels.</p>
+        </div>
+        <div class="fact">
+          <h4>Vénus</h4>
+          <p>Deuxième planète du système solaire. Atmosphère dense composée principalement de CO₂.</p>
+        </div>
+        <div class="fact">
+          <h4>Terre</h4>
+          <p>Notre planète. Seule planète connue abritant la vie. 1 satellite naturel : la Lune.</p>
+        </div>
+        <div class="fact">
+          <h4>Mars</h4>
+          <p>"Planète rouge" due à l'oxyde de fer. Possède 2 petits satellites : Phobos et Deimos.</p>
+        </div>
+        <div class="fact">
+          <h4>Jupiter</h4>
+          <p>Plus grande planète du système solaire. Possède 79 satellites connus.</p>
+        </div>
+        <div class="fact">
+          <h4>Saturne</h4>
+          <p>Connue pour ses anneaux spectaculaires. Deuxième plus grande planète.</p>
+        </div>
+      </div>
+            
+      <h3 style="color: #4dabf7; margin: 50px 0 20px;">Galerie des Planètes</h3>
+      <div class="planets-grid">
+        <div class="planet-card">
+          <img src="https://images.unsplash.com/photo-1614314107768-6018061b5b6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Terre">
+          <div class="planet-card-content">
+            <h3>La Terre</h3>
+            <p>Notre planète bleue, la seule connue à abriter la vie.</p>
+          </div>
+        </div>
+        <div class="planet-card">
+          <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mars">
+          <div class="planet-card-content">
+            <h3>Mars</h3>
+            <p>La planète rouge, future destination de l'exploration humaine.</p>
+          </div>
+        </div>
+        <div class="planet-card">
+          <img src="https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Jupiter">
+          <div class="planet-card-content">
+            <h3>Jupiter</h3>
+            <p>La géante gazeuse, plus grande planète du système solaire.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Exploration Spatiale</h3>
+          <p>Un site éducatif dédié à la découverte de l'univers et de l'exploration spatiale.</p>
+        </div>
+                
+        <div class="footer-section">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="systeme-solaire.html">Système Solaire</a></li>
+            <li><a href="missions.html">Missions Spatiales</a></li>
+            <li><a href="technologie.html">Technologie</a></li>
+            <li><a href="galerie.html">Galerie</a></li>
+          </ul>
+        </div>
+                
+        <div class="footer-section">
+          <h3>Ressources</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.nasa.gov" target="_blank">NASA</a></li>
+            <li><a href="https://www.esa.int" target="_blank">ESA</a></li>
+            <li><a href="https://www.spacex.com" target="_blank">SpaceX</a></li>
+            <li><a href="https://cnes.fr" target="_blank">CNES</a></li>
+          </ul>
+        </div>
+      </div>
+            
+      <div class="copyright">
+        <p>© 2023 Exploration Spatiale - Site créé par Simo Youbi, NGUEWA SEMBA, NOGHA, NGUIMGO</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // JavaScript pour la page système solaire
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animation pour les faits planétaires
+      const facts = document.querySelectorAll('.fact');
+      facts.forEach((fact, index) => {
+        fact.style.opacity = '0';
+        fact.style.transform = 'translateX(-20px)';
+        setTimeout(() => {
+          fact.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          fact.style.opacity = '1';
+          fact.style.transform = 'translateX(0)';
+        }, index * 200);
+      });
+      // Animation pour les cartes planètes
+      const planetCards = document.querySelectorAll('.planet-card');
+      planetCards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 500 + (index * 200));
+      });
+      // Changer la couleur des liens actifs dans la navigation
+      const currentPage = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        const linkPage = link.getAttribute('href');
+        if (linkPage === currentPage) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+      // Effet de survol pour les images
+      const images = document.querySelectorAll('.planet-image img, .planet-card img');
+      images.forEach(img => {
+        img.addEventListener('mouseenter', function() {
+          this.style.transform = 'scale(1.05)';
+          this.style.transition = 'transform 0.3s ease';
+        });
+        img.addEventListener('mouseleave', function() {
+          this.style.transform = 'scale(1)';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
